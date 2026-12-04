@@ -76,7 +76,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div class="sk"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="dur">0:00</span></div>
 </div></div>
 </div>
-<script type="application/json" id="d">[{"t": "Avaru Nokinal Evaru", "d": 66, "u": "songs/avaru_nokinal_evaru.mp3"}, {"t": "Deewaanaa Deewaana", "d": 44, "u": "songs/deewaanaa_deewaana.mp3"}, {"t": "Kannukulle", "d": 99, "u": "songs/kannukulle.mp3"}, {"t": "Magale", "d": 49, "u": "songs/magale.mp3"}, {"t": "Munbe Vaa", "d": 90, "u": "songs/Munbe_Vaa.mp3"}, {"t": "Nee Vanthai En Vazhvile", "d": 69, "u": "songs/nee_vanthai_en_vazhvile.mp3"}, {"t": "Oruthikaga Valkira Jathi", "d": 84, "u": "songs/oruthikaga_valkira_jathi.mp3"}, {"t": "Pathavaikum Parvaikara", "d": 53, "u": "songs/pathavaikum_parvaikara.mp3"}, {"t": "Santhithome Kanakalil", "d": 30, "u": "songs/santhithome_kanakalil.mp3"}, {"t": "Vaseegara", "d": 36, "u": "songs/vaseegara.mp3"}, {"t": "Pookkal Pookkum", "d": 44, "u": "songs/pookkal_pookkum.mp3"}, {"t": "Yen En Vazhvil Vanthai", "d": 68, "u": "songs/yen_en_vazhvil_vanthai_.mp3"}]</script>
+<script type="application/json" id="d">[{"t": "Avaru Nokinal Evaru", "d": 66, "u": "avaru_nokinal_evaru.mp3"}, {"t": "Deewaanaa Deewaana", "d": 44, "u": "deewaanaa_deewaana.mp3"}, {"t": "Kannukulle", "d": 99, "u": "kannukulle.mp3"}, {"t": "Magale", "d": 49, "u": "magale.mp3"}, {"t": "Munbe Vaa", "d": 90, "u": "Munbe_Vaa.mp3"}, {"t": "Nee Vanthai En Vazhvile", "d": 69, "u": "nee_vanthai_en_vazhvile.mp3"}, {"t": "Oruthikaga Valkira Jathi", "d": 84, "u": "oruthikaga_valkira_jathi.mp3"}, {"t": "Pathavaikum Parvaikara", "d": 53, "u": "pathavaikum_parvaikara.mp3"}, {"t": "Santhithome Kanakalil", "d": 30, "u": "santhithome_kanakalil.mp3"}, {"t": "Vaseegara", "d": 36, "u": "vaseegara.mp3"}, {"t": "Pookkal Pookkum", "d": 44, "u": "pookkal_pookkum.mp3"}, {"t": "Yen En Vazhvil Vanthai", "d": 68, "u": "yen_en_vazhvil_vanthai_.mp3"}]</script>
 <script>
 (function(){
 var S=JSON.parse(document.getElementById('d').textContent),$=function(i){return document.getElementById(i)},A=new Audio(),idx=-1,shuf=false,rep=false,ctx,an,dt;
@@ -85,7 +85,7 @@ function fmt(s){if(!isFinite(s))return'–:––';var m=Math.floor(s/60),r=Math
 var L=$('list');
 S.forEach(function(s,i){var li=document.createElement('li');li.style.animationDelay=(i*.06)+'s';li.innerHTML='<span class="n">'+(i+1)+'</span><div class="th"></div><div class="nm"><b></b><small>Track '+(i+1)+'</small></div><div class="eq"><i></i><i></i><i></i></div><span class="du">–:––</span>';li.querySelector('b').textContent=s.t;li.onclick=function(){load(i,1)};L.appendChild(li);s.li=li;
 li.querySelector('.du').textContent=fmt(s.d)});
-function setup(){if(ctx)return;try{ctx=new(window.AudioContext||window.webkitAudioContext)();var r=ctx.createMediaElementSource(A);an=ctx.createAnalyser();an.fftSize=128;r.connect(an);an.connect(ctx.destination);dt=new Uint8Array(an.frequencyBinCount)}catch(e){}}
+function setup(){}
 function load(i,go){idx=i;var s=S[i];A.src=s.u;$('title').textContent=s.t;$('sub').textContent='Track '+(i+1)+' of '+S.length;S.forEach(function(x,k){x.li.classList.toggle('cur',k===i)});
 if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.t,artist:'My Songs'});navigator.mediaSession.setActionHandler('nexttrack',next);navigator.mediaSession.setActionHandler('previoustrack',prev)}catch(e){}}
 if(go)play()}
@@ -95,7 +95,7 @@ function next(){load(shuf?Math.floor(Math.random()*S.length):(idx+1)%S.length,1)
 function prev(){if(A.currentTime>3){A.currentTime=0;return}load((idx-1+S.length)%S.length,1)}
 $('play').onclick=toggle;$('next').onclick=next;$('prev').onclick=prev;
 $('shuf').onclick=function(){shuf=!shuf;this.classList.toggle('on',shuf)};$('rep').onclick=function(){rep=!rep;this.classList.toggle('on',rep)};
-A.volume=.9;A.preload='auto';
+A.volume=.9;A.preload='auto';A.onerror=function(){var s=S[idx];if(!s)return;if(!s.r){s.r=1;s.u=s.u.indexOf('songs/')===0?s.u.slice(6):'songs/'+s.u;A.src=s.u;A.play().catch(function(){})}else{$('sub').textContent='⚠ File kidaikala: '+s.u}};
 var sk=$('seek');sk.oninput=function(){if(A.duration)A.currentTime=A.duration*sk.value/100;sk.style.setProperty('--v',sk.value+'%')};
 A.onplay=function(){$('app').classList.add('playing');$('play').textContent='⏸'};A.onpause=function(){$('app').classList.remove('playing');$('play').textContent='▶'};
 A.onended=function(){rep?(A.currentTime=0,play()):next()};
@@ -103,7 +103,7 @@ A.ontimeupdate=function(){$('cur').textContent=fmt(A.currentTime);$('dur').textC
 document.addEventListener('keydown',function(e){if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();toggle()}});
 $('tg').onclick=function(){var r=document.documentElement,g=r.getAttribute('data-mode')==='gold';r.setAttribute('data-mode',g?'purple':'gold');this.textContent=g?'⚡ Gold':'💜 Purple'};
 var cv=$('viz'),c=cv.getContext('2d'),t=0;
-(function draw(){requestAnimationFrame(draw);t+=.05;var w=cv.width,h=cv.height,s=getComputedStyle(document.documentElement),p=s.getPropertyValue('--p').trim(),y=s.getPropertyValue('--y').trim(),n=48,bw=w/n,live=an&&!A.paused;c.clearRect(0,0,w,h);if(live)an.getByteFrequencyData(dt);var g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,p);g.addColorStop(.55,'#e052ff');g.addColorStop(1,y);c.fillStyle=g;
-for(var i=0;i<n;i++){var v=live?dt[Math.floor(i*dt.length/n)]/255:(Math.sin(t+i*.5)*.5+.5)*.1+.03,bh=Math.max(3,v*h);c.fillRect(i*bw+3,h-bh,bw-6,bh)}})();
+(function draw(){requestAnimationFrame(draw);t+=.05;var w=cv.width,h=cv.height,s=getComputedStyle(document.documentElement),p=s.getPropertyValue('--p').trim(),y=s.getPropertyValue('--y').trim(),n=48,bw=w/n,live=!A.paused;c.clearRect(0,0,w,h);var g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,p);g.addColorStop(.55,'#e052ff');g.addColorStop(1,y);c.fillStyle=g;
+for(var i=0;i<n;i++){var v=live?(Math.sin(t*2+i*.7)*.5+.5)*(Math.sin(t*.7+i*.3)*.3+.7)*.85+.08:(Math.sin(t+i*.5)*.5+.5)*.1+.03,bh=Math.max(3,v*h);c.fillRect(i*bw+3,h-bh,bw-6,bh)}})();
 })();
 </script></body></html>
