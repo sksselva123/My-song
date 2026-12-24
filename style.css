@@ -18,3 +18,7 @@ button,label{font:inherit;color:inherit;background:none;border:0;padding:0;curso
 /* Library: 13 songs scroll inside the phone, bottom nav stays put */
 #all{top:290px;left:0;width:274px;height:252px;overflow-y:auto;scrollbar-width:none}
 #all::-webkit-scrollbar{display:none}
+
+/* Home phone scrolls on small screens; Favourites banner shows the full photo */
+#home .ph{overflow-y:auto;scrollbar-width:none}
+#home .ph::-webkit-scrollbar{display:none}
