@@ -3,7 +3,7 @@ const S=[["Rathinamo Muthinamo",54,'p',"Rathinamo_Muthinamo.mp3"],["Avaru Nokina
 const $=i=>document.getElementById(i),au=$('au');let n=5,pos=0,on=false,shuf=false,only=false,fav=[];
 try{fav=JSON.parse(localStorage.fav||'[]')}catch(e){}
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const bg=(el,k,size,at)=>el.style.background=`url(${I[k]}) ${at}/${size} no-repeat`;
+const bg=(el,k,size,at)=>{if(!I[k]||!size)return;el.style.background=`url(${I[k]}) ${at}/${size} no-repeat`};
 $('cv').src=I.c;bg($('sb'),'p','340px','-60px -126px');bg($('favs'),'h','cover','center 20%');
 const go=v=>{document.querySelectorAll('figure').forEach(f=>f.classList.remove('active'));$(v).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})};
 function row(i,top,num,disp){const s=S[i],b=document.createElement('button');b.className='row a';b.style.top=top+'px';b.style.height=(num?41:30)+'px';
@@ -12,7 +12,7 @@ function lists(){const q=$('q').value.trim().toLowerCase();
 const h=q?S.map((s,i)=>i).filter(i=>S[i].t.toLowerCase().includes(q)).slice(0,3):[10,11,3];
 $('recent').replaceChildren(...h.map((i,k)=>row(i,424+k*32)));
 $('all').replaceChildren(...S.map((s,i)=>i).filter(i=>!only||fav.includes(i)).map((i,k)=>row(i,k*49,1,only?k+1:i+1)))}
-const ART=['p','q','c','h','p','q','c','h','p','q','c','h','p'],BIG={p:['220px','0 -33px'],q:['220px','-30px -70px'],c:['cover','50% 20%'],h:['cover','50% 80%']},SM={p:['60px','-6px -8px'],q:['60px','-20px -30px'],c:['100px','-32px -17px'],h:['100px','-1px -41px']};let shown=n;
+const ART=S.map((s,i)=>'pqch'[i%4]),BIG={p:['220px','0 -33px'],q:['220px','-30px -70px'],c:['cover','50% 20%'],h:['cover','50% 80%']},SM={p:['60px','-6px -8px'],q:['60px','-20px -30px'],c:['100px','-32px -17px'],h:['100px','-1px -41px']};let shown=n;
 function pop(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
 function paint(){const s=S[n],k=ART[n];if(shown!==n){shown=n;pop('art','mass');pop('pp','mass');pop('t','rise')}$('t').textContent=s.big;$('a').textContent='A. R. Rahman  •  Tamil Hits';
 $('cv').src=I[S[n].th];document.querySelector('[data-p]').textContent=(n===5&&on)?'❚❚':'▶';$('npi').src=I[S[n].th];$('npt').textContent=S[n].t;$('npp').textContent=on?'❚❚':'▶';
