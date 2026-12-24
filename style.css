@@ -1,0 +1,20 @@
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:#e5e5e5;color:#fff;font-family:Inter,system-ui,sans-serif}
+#stage{display:flex;flex-wrap:wrap;gap:0 43px;justify-content:center;padding:55px 0 30px;margin:0 auto}
+figure{margin:0;width:274px;scroll-margin-top:10px}figcaption{color:#999;font-size:14px;height:28px}
+.ph{position:relative;width:274px;height:594px;border-radius:32px;background:#09090b;overflow:hidden;margin-bottom:20px}
+.ph *{box-sizing:border-box;margin:0}.ph>*,.a{position:absolute}
+button,label{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:2px solid #d9a441}
+.g{color:#d9a441}.row{left:20px;width:235px;border:1px solid #2a2a30;background:#18181c;border-radius:13px;display:flex;align-items:center;text-align:left;font-size:11px;font-weight:700}
+.row img{width:21px;height:21px;border-radius:50%;object-fit:cover;margin:0 10px 0 8px}.row .n{color:#d9a441;width:44px;padding-left:11px;font-size:10px}.row small{display:block;font-size:9px;font-weight:400;color:#888;margin-top:2px}.row i{position:absolute;right:12px;color:#d9a441;font-style:normal}
+.b{font-weight:800}.c{display:grid;place-items:center}
+.mass{animation:mass .6s cubic-bezier(.2,.8,.2,1)}@keyframes mass{0%{transform:scale(1.25) rotate(-3deg);filter:brightness(2.4)}55%{box-shadow:0 0 34px #d9a441}100%{transform:none;filter:none}}
+.rise{animation:rise .45s ease-out}@keyframes rise{from{transform:translateX(-24px);opacity:0}}@media(prefers-reduced-motion:reduce){.mass,.rise{animation:none}}
+#q::placeholder{color:#222}#seek{-webkit-appearance:none;appearance:none;background:none}#seek::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,#d9a441 var(--p),#2c2c30 var(--p))}#seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#d9a441;margin-top:-4.5px}#seek::-moz-range-track{height:3px;background:#2c2c30}#seek::-moz-range-progress{height:3px;background:#d9a441}#seek::-moz-range-thumb{width:12px;height:12px;border:0;background:#d9a441}#wave i{animation:wave 1s ease-in-out infinite alternate}
+#wave i:nth-child(2n){animation-delay:.18s}
+#wave i:nth-child(3n){animation-delay:.36s}
+@keyframes wave{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+
+/* Library: 13 songs scroll inside the phone, bottom nav stays put */
+#all{top:290px;left:0;width:274px;height:252px;overflow-y:auto;scrollbar-width:none}
+#all::-webkit-scrollbar{display:none}
