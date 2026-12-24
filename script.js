@@ -9,13 +9,13 @@ const go=v=>{document.querySelectorAll('figure').forEach(f=>f.classList.remove('
 function row(i,top,num,disp){const s=S[i],b=document.createElement('button');b.className='row a';b.style.top=top+'px';b.style.height=(num?41:30)+'px';
 b.innerHTML=`<img src="${I[s.th]}" alt="" style="object-position:${['center 20%','center 60%','center 35%','center 80%'][i%4]}">`+(num?`<span class="n">${String(disp||i+1).padStart(2,'0')}</span>`:'')+`<span>${s.t}${num?`<small>Tamil • ${f(s.d)}</small>`:''}</span><i>${(i===n&&on)?'❚❚':'▶'}</i>`;if(i===n)b.style.borderColor='#d9a441';b.onclick=()=>play(i);return b}
 function lists(){const q=$('q').value.trim().toLowerCase();
-const h=q?S.map((s,i)=>i).filter(i=>S[i].t.toLowerCase().includes(q)).slice(0,3):[10,11,3];
+const h=q?S.map((s,i)=>i).filter(i=>S[i].t.toLowerCase().includes(q)).slice(0,4):[n,...[10,11,3,0,1,2].filter(i=>i!==n)].slice(0,4);
 $('recent').replaceChildren(...h.map((i,k)=>row(i,424+k*32)));
-$('all').replaceChildren(...S.map((s,i)=>i).filter(i=>!only||fav.includes(i)).map((i,k)=>row(i,k*49,1,only?k+1:i+1)))}
+$('all').replaceChildren(...S.map((s,i)=>i).filter(i=>!only||fav.includes(i)).map((i,k)=>row(i,k*49,1,only?k+1:i+1)));const lc=$('libcount');if(lc)lc.textContent=only?(fav.length?`Favourites \u2022 ${fav.length} songs`:'Favourites \u2022 no songs yet'):S.length+' songs';if(only&&!fav.length)$('all').innerHTML='<div style="padding:14px 8px;font-size:11px;color:#888">No favourites yet \u2014 tap \u2665 on a song in the Player to add it here.</div>'}
 const ART=S.map((s,i)=>'pqch'[i%4]),BIG={p:['220px','0 -33px'],q:['220px','-30px -70px'],c:['cover','50% 20%'],h:['cover','50% 80%']},SM={p:['60px','-6px -8px'],q:['60px','-20px -30px'],c:['100px','-32px -17px'],h:['100px','-1px -41px']};let shown=n;
 function pop(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
 function paint(){const s=S[n],k=ART[n];if(shown!==n){shown=n;pop('art','mass');pop('pp','mass');pop('t','rise')}$('t').textContent=s.big;$('a').textContent='A. R. Rahman  •  Tamil Hits';
-$('cv').src=I[S[n].th];document.querySelector('[data-p]').textContent=(n===5&&on)?'❚❚':'▶';$('npi').src=I[S[n].th];$('npt').textContent=S[n].t;$('npp').textContent=on?'❚❚':'▶';
+$('cv').src=I[S[n].th];document.querySelector('[data-p]').textContent=(n===5&&on)?'❚❚':'▶';
 $('seek').max=s.len;$('seek').value=pos;$('seek').style.setProperty('--p',pos/s.len*100+'%');$('cur').textContent=f(pos);$('dur').textContent=f(s.len);
 bg($('art'),k,...BIG[k]);$('pp').style.background='#d9a441';$('pp').style.color='#111';$('pp').textContent=on?'❚❚':'▶';
 $('love').textContent=fav.includes(n)?'♥':'♡';$('sh').style.color=shuf?'#d9a441':'#999'}
@@ -26,7 +26,7 @@ function step(d){let i=(n+d+S.length)%S.length;if(shuf&&d>0)i=(n+1+Math.floor(Ma
 document.querySelector('[data-p]').onclick=()=>{if(n===5){run(!on)}else{play(5)}};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const v=b.dataset.nav;if(v==='home')go('home');else if(v==='search'){go('home');setTimeout(()=>$('q').focus(),80)}else if(v==='player'){go('player')}else if(v==='fav'){only=true;lists();go('library')}else if(v==='lib'){only=false;lists();go('library')}});
-$('pp').onclick=()=>run(!on);$('npp').onclick=e=>{e.stopPropagation();run(!on)};$('npb').onclick=()=>go('player');$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('sh').onclick=()=>{shuf=!shuf;paint()};
+$('pp').onclick=()=>run(!on);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('sh').onclick=()=>{shuf=!shuf;paint()};
 $('love').onclick=()=>{fav=fav.includes(n)?fav.filter(x=>x!==n):[...fav,n];try{localStorage.fav=JSON.stringify(fav)}catch(e){}lists();paint()};
 $('favs').onclick=$('favnav').onclick=()=>{only=true;lists()};$('menu').onclick=()=>{only=false;lists()};
 $('q').oninput=lists;
