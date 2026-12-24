@@ -6,13 +6,13 @@ const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const bg=(el,k,size,at)=>el.style.background=`url(${I[k]}) ${at}/${size} no-repeat`;
 $('cv').src=I.c;bg($('sb'),'p','340px','-60px -126px');bg($('favs'),'h','cover','center 20%');
 $('wave').innerHTML=[22,38,28,52,34,58,40,28,48,32,54,38,24,44,34,52,28,42,22,48].map(h=>`<i style="flex:1;height:${h}px;background:#d9a441;border-radius:3px"></i>`).join('');
-const go=v=>$(v).scrollIntoView({behavior:'smooth',block:'nearest'});
-function row(i,top,num){const s=S[i],b=document.createElement('button');b.className='row a';b.style.top=top+'px';b.style.height=(num?41:30)+'px';
-b.innerHTML=`<img src="${I[s.th]}" alt="" style="object-position:${['center 20%','center 60%','center 35%','center 80%'][i%4]}">`+(num?`<span class="n">0${i+1}</span>`:'')+`<span>${s.t}${num?`<small>Tamil • ${f(s.d)}</small>`:''}</span><i>${(i===n&&on)?'❚❚':'▶'}</i>`;if(i===n)b.style.borderColor='#d9a441';b.onclick=()=>play(i);return b}
+const go=v=>{document.querySelectorAll('figure').forEach(f=>f.classList.remove('active'));$(v).classList.add('active');$(v).scrollIntoView({behavior:'smooth',block:'nearest'})};
+function row(i,top,num,disp){const s=S[i],b=document.createElement('button');b.className='row a';b.style.top=top+'px';b.style.height=(num?41:30)+'px';
+b.innerHTML=`<img src="${I[s.th]}" alt="" style="object-position:${['center 20%','center 60%','center 35%','center 80%'][i%4]}">`+(num?`<span class="n">${String(disp||i+1).padStart(2,'0')}</span>`:'')+`<span>${s.t}${num?`<small>Tamil • ${f(s.d)}</small>`:''}</span><i>${(i===n&&on)?'❚❚':'▶'}</i>`;if(i===n)b.style.borderColor='#d9a441';b.onclick=()=>play(i);return b}
 function lists(){const q=$('q').value.trim().toLowerCase();
 const h=q?S.map((s,i)=>i).filter(i=>S[i].t.toLowerCase().includes(q)).slice(0,3):[10,11,3];
 $('recent').replaceChildren(...h.map((i,k)=>row(i,424+k*32)));
-$('all').replaceChildren(...S.map((s,i)=>i).filter(i=>!only||fav.includes(i)).map((i,k)=>row(i,k*49,1)))}
+$('all').replaceChildren(...S.map((s,i)=>i).filter(i=>!only||fav.includes(i)).map((i,k)=>row(i,k*49,1,only?k+1:i+1)))}
 const ART=['p','q','c','h','p','q','c','h','p','q','c','h','p'],BIG={p:['220px','0 -33px'],q:['220px','-30px -70px'],c:['cover','50% 20%'],h:['cover','50% 80%']},SM={p:['60px','-6px -8px'],q:['60px','-20px -30px'],c:['100px','-32px -17px'],h:['100px','-1px -41px']};let shown=n;
 function pop(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
 function paint(){const s=S[n],k=ART[n];if(shown!==n){shown=n;pop('art','mass');pop('pp','mass');pop('t','rise')}$('t').textContent=s.big;$('a').textContent='A. R. Rahman  •  Tamil Hits';
