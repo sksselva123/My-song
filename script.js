@@ -5,7 +5,7 @@ try{fav=JSON.parse(localStorage.fav||'[]')}catch(e){}
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const bg=(el,k,size,at)=>el.style.background=`url(${I[k]}) ${at}/${size} no-repeat`;
 $('cv').src=I.c;bg($('sb'),'p','340px','-60px -126px');bg($('favs'),'h','cover','center 20%');
-const go=v=>{document.querySelectorAll('figure').forEach(f=>f.classList.remove('active'));$(v).classList.add('active');$(v).scrollIntoView({behavior:'smooth',block:'nearest'})};
+const go=v=>{document.querySelectorAll('figure').forEach(f=>f.classList.remove('active'));$(v).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})};
 function row(i,top,num,disp){const s=S[i],b=document.createElement('button');b.className='row a';b.style.top=top+'px';b.style.height=(num?41:30)+'px';
 b.innerHTML=`<img src="${I[s.th]}" alt="" style="object-position:${['center 20%','center 60%','center 35%','center 80%'][i%4]}">`+(num?`<span class="n">${String(disp||i+1).padStart(2,'0')}</span>`:'')+`<span>${s.t}${num?`<small>Tamil • ${f(s.d)}</small>`:''}</span><i>${(i===n&&on)?'❚❚':'▶'}</i>`;if(i===n)b.style.borderColor='#d9a441';b.onclick=()=>play(i);return b}
 function lists(){const q=$('q').value.trim().toLowerCase();
