@@ -29,7 +29,7 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const v=b.data
 $('pp').onclick=()=>run(!on);$('npp').onclick=e=>{e.stopPropagation();run(!on)};$('npb').onclick=()=>go('player');$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('sh').onclick=()=>{shuf=!shuf;paint()};
 $('love').onclick=()=>{fav=fav.includes(n)?fav.filter(x=>x!==n):[...fav,n];try{localStorage.fav=JSON.stringify(fav)}catch(e){}lists();paint()};
 $('favs').onclick=$('favnav').onclick=()=>{only=true;lists()};$('menu').onclick=()=>{only=false;lists()};
-$('find').onclick=()=>{go('home');$('q').focus()};$('q').oninput=lists;
+$('q').oninput=lists;
 $('seek').oninput=e=>{pos=+e.target.value;if(S[n].url)au.currentTime=pos;paint()};
 $('file').onchange=e=>{const x=e.target.files[0];if(!x)return;S[n].url=URL.createObjectURL(x);load(n);run(true)};
 au.onloadedmetadata=()=>{S[n].len=S[n].d=au.duration;lists();paint()};au.ontimeupdate=()=>{if(S[n].url){pos=au.currentTime;paint()}};au.onended=()=>step(1);
