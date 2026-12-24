@@ -26,3 +26,5 @@ button,label{font:inherit;color:inherit;background:none;border:0;padding:0;curso
 /* Library rows: photo + number fit together; featured title truncates instead of overflowing */
 .row .n{width:26px;padding-left:6px}
 #ft{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px}
+
+figure.active .ph{outline:2px solid #d9a441;outline-offset:4px}
