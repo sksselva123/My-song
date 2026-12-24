@@ -25,7 +25,7 @@ function play(i){if(i!==n)load(i);run(true);go('player')}
 function step(d){let i=(n+d+S.length)%S.length;if(shuf&&d>0)i=(n+1+Math.floor(Math.random()*(S.length-1)))%S.length;const w=on;load(i);run(w)}
 document.querySelector('[data-p]').onclick=()=>{if(n===5){run(!on)}else{play(5)}};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
-document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const v=b.dataset.nav;if(v==='home')go('home');else if(v==='search'){go('home');setTimeout(()=>$('q').focus(),80)}else if(v==='fav'){only=true;lists();go('library')}else if(v==='lib'){only=false;lists();go('library')}});
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const v=b.dataset.nav;if(v==='home')go('home');else if(v==='search'){go('home');setTimeout(()=>$('q').focus(),80)}else if(v==='player'){go('player')}else if(v==='fav'){only=true;lists();go('library')}else if(v==='lib'){only=false;lists();go('library')}});
 $('pp').onclick=()=>run(!on);$('npp').onclick=e=>{e.stopPropagation();run(!on)};$('npb').onclick=()=>go('player');$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('sh').onclick=()=>{shuf=!shuf;paint()};
 $('love').onclick=()=>{fav=fav.includes(n)?fav.filter(x=>x!==n):[...fav,n];try{localStorage.fav=JSON.stringify(fav)}catch(e){}lists();paint()};
 $('favs').onclick=$('favnav').onclick=()=>{only=true;lists()};$('menu').onclick=()=>{only=false;lists()};
