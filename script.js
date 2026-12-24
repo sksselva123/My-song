@@ -14,8 +14,8 @@ $('recent').replaceChildren(...h.map((i,k)=>row(i,424+k*32)));
 $('all').replaceChildren(...S.map((s,i)=>i).filter(i=>!only||fav.includes(i)).map((i,k)=>row(i,k*49,1,only?k+1:i+1)));const lc=$('libcount');if(lc)lc.textContent=only?(fav.length?`Favourites \u2022 ${fav.length} song${fav.length===1?'':'s'}`:'Favourites \u2022 no songs yet'):S.length+' songs';if(only&&!fav.length)$('all').innerHTML='<div style="padding:14px 8px;font-size:11px;color:#888">No favourites yet \u2014 tap \u2665 on a song in the Player to add it here.</div>'}
 const ART=S.map((s,i)=>'pqch'[i%4]),BIG={p:['220px','0 -33px'],q:['220px','-30px -70px'],c:['cover','50% 20%'],h:['cover','50% 80%']},SM={p:['60px','-6px -8px'],q:['60px','-20px -30px'],c:['100px','-32px -17px'],h:['100px','-1px -41px']};let shown=n;
 function pop(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
-function paint(){const s=S[n],k=ART[n];if(shown!==n){shown=n;pop('art','mass');pop('pp','mass');pop('t','rise')}$('t').textContent=s.big;$('a').textContent='A. R. Rahman  •  Tamil Hits';
-$('cv').src=I[S[n].th];document.querySelector('[data-p]').textContent=(n===5&&on)?'❚❚':'▶';
+function paint(){const s=S[n],k=ART[n];if(shown!==n){shown=n;pop('art','mass');pop('pp','mass');pop('t','rise')}$('t').textContent=s.big;$('ft').textContent=s.t;$('a').textContent='A. R. Rahman  •  Tamil Hits';
+$('cv').src=I[S[n].th];document.querySelector('[data-p]').textContent=on?'❚❚':'▶';
 $('seek').max=s.len;$('seek').value=pos;$('seek').style.setProperty('--p',pos/s.len*100+'%');$('cur').textContent=f(pos);$('dur').textContent=f(s.len);
 bg($('art'),k,...BIG[k]);$('pp').style.background='#d9a441';$('pp').style.color='#111';$('pp').textContent=on?'❚❚':'▶';
 $('love').textContent=fav.includes(n)?'♥':'♡';$('sh').style.color=shuf?'#d9a441':'#999'}
@@ -23,12 +23,12 @@ function run(v){on=v;if(S[n].url){if(!au.src||!decodeURIComponent(au.src).endsWi
 function load(i){au.pause();n=i;pos=0;if(S[i].url)au.src=S[i].url;else au.removeAttribute('src')}
 function play(i){if(i!==n)load(i);run(true);go('player')}
 function step(d){let i=(n+d+S.length)%S.length;if(shuf&&d>0)i=(n+1+Math.floor(Math.random()*(S.length-1)))%S.length;const w=on;load(i);run(w)}
-document.querySelector('[data-p]').onclick=()=>{if(n===5){run(!on)}else{play(5)}};
+document.querySelector('[data-p]').onclick=()=>run(!on);
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const v=b.dataset.nav;if(v==='home')go('home');else if(v==='search'){go('home');setTimeout(()=>$('q').focus(),80)}else if(v==='player'){go('player')}else if(v==='fav'){only=true;lists();go('library')}else if(v==='lib'){only=false;lists();go('library')}});
 $('pp').onclick=()=>run(!on);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('sh').onclick=()=>{shuf=!shuf;paint()};
 $('love').onclick=()=>{fav=fav.includes(n)?fav.filter(x=>x!==n):[...fav,n];try{localStorage.fav=JSON.stringify(fav)}catch(e){}lists();paint()};
-$('favs').onclick=$('favnav').onclick=()=>{only=true;lists()};$('menu').onclick=()=>{only=false;lists()};
+$('favs').onclick=()=>{only=true;lists()};$('menu').onclick=()=>{only=false;lists()};
 $('q').oninput=lists;
 $('seek').oninput=e=>{pos=+e.target.value;if(S[n].url)au.currentTime=pos;paint()};
 $('file').onchange=e=>{const x=e.target.files[0];if(!x)return;S[n].url=URL.createObjectURL(x);load(n);run(true)};
