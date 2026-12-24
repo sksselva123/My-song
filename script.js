@@ -15,7 +15,7 @@ $('all').replaceChildren(...S.map((s,i)=>i).filter(i=>!only||fav.includes(i)).ma
 const ART=['p','q','c','h','p','q','c','h','p','q','c','h','p'],BIG={p:['220px','0 -33px'],q:['220px','-30px -70px'],c:['cover','50% 20%'],h:['cover','50% 80%']},SM={p:['60px','-6px -8px'],q:['60px','-20px -30px'],c:['100px','-32px -17px'],h:['100px','-1px -41px']};let shown=n;
 function pop(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
 function paint(){const s=S[n],k=ART[n];if(shown!==n){shown=n;pop('art','mass');pop('pp','mass');pop('t','rise')}$('t').textContent=s.big;$('a').textContent='A. R. Rahman  •  Tamil Hits';
-$('cv').src=I[S[n].th];document.querySelector('[data-p]').textContent=(n===5&&on)?'❚❚ Pause':'▶ Play Munbe Vaa';$('npi').src=I[S[n].th];$('npt').textContent=S[n].t;$('npp').textContent=on?'❚❚':'▶';
+$('cv').src=I[S[n].th];document.querySelector('[data-p]').textContent=(n===5&&on)?'❚❚':'▶';$('npi').src=I[S[n].th];$('npt').textContent=S[n].t;$('npp').textContent=on?'❚❚':'▶';
 $('seek').max=s.len;$('seek').value=pos;$('seek').style.setProperty('--p',pos/s.len*100+'%');$('cur').textContent=f(pos);$('dur').textContent=f(s.len);
 bg($('art'),k,...BIG[k]);$('pp').style.background='#d9a441';$('pp').style.color='#111';$('pp').textContent=on?'❚❚':'▶';
 $('love').textContent=fav.includes(n)?'♥':'♡';$('sh').style.color=shuf?'#d9a441':'#999'}
