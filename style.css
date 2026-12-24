@@ -1,5 +1,5 @@
 :root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-body{margin:0;background:#e5e5e5;color:#fff;font-family:Inter,system-ui,sans-serif}
+body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}
 #stage{display:flex;flex-wrap:wrap;gap:0 43px;justify-content:center;padding:55px 0 30px;margin:0 auto}
 figure{margin:0;width:274px;scroll-margin-top:10px}figcaption{color:#999;font-size:14px;height:28px}
 .ph{position:relative;width:274px;height:594px;border-radius:32px;background:#09090b;overflow:hidden;margin-bottom:20px}
