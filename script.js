@@ -33,5 +33,5 @@ $('q').oninput=lists;
 $('seek').oninput=e=>{pos=+e.target.value;if(S[n].url)au.currentTime=pos;paint()};
 $('file').onchange=e=>{const x=e.target.files[0];if(!x)return;S[n].url=URL.createObjectURL(x);load(n);run(true)};
 au.onloadedmetadata=()=>{S[n].len=S[n].d=au.duration;lists();paint()};au.ontimeupdate=()=>{if(S[n].url){pos=au.currentTime;paint()}};au.onended=()=>step(1);
-function fit(){const w=document.documentElement.clientWidth;$('stage').style.zoom=w>=940?Math.min(1.5,w/940):Math.min(1.4,w/300)}
+function fit(){const w=document.documentElement.clientWidth;$('stage').style.zoom=w<700?w/274:(w>=940?Math.min(1.5,w/940):Math.min(1.4,w/300))}
 onresize=fit;fit();lists();paint();
