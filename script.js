@@ -8,8 +8,8 @@ $('cv').src=I.c;bg($('sb'),'p','340px','-60px -126px');bg($('favs'),'h','cover',
 const go=v=>{document.querySelectorAll('figure').forEach(f=>f.classList.remove('active'));$(v).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})};
 function row(i,top,num,disp){const s=S[i],b=document.createElement('button');b.className='row a';b.style.top=top+'px';b.style.height=(num?41:30)+'px';
 b.innerHTML=`<img src="${I[s.th]}" alt="" style="object-position:${['center 20%','center 60%','center 35%','center 80%'][i%4]}">`+(num?`<span class="n">${String(disp||i+1).padStart(2,'0')}</span>`:'')+`<span>${s.t}${num?`<small>Tamil • ${f(s.d)}</small>`:''}</span><i>${(i===n&&on)?'❚❚':'▶'}</i>`;if(i===n)b.style.borderColor='#d9a441';b.onclick=()=>play(i);return b}
-function lists(){const q=$('q').value.trim().toLowerCase();
-const h=q?S.map((s,i)=>i).filter(i=>S[i].t.toLowerCase().includes(q)).slice(0,4):[n,...[10,11,3,0,1,2].filter(i=>i!==n)].slice(0,4);
+function lists(){const q=$('q').value.trim().toLowerCase(),nz=q.replace(/[^a-z0-9]/g,''),nm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
+const h=q?S.map((s,i)=>i).filter(i=>nm(S[i].t).includes(nz)).slice(0,4):[n,...[10,11,3,0,1,2].filter(i=>i!==n)].slice(0,4);
 $('recent').replaceChildren(...h.map((i,k)=>row(i,424+k*32)));
 $('all').replaceChildren(...S.map((s,i)=>i).filter(i=>!only||fav.includes(i)).map((i,k)=>row(i,k*49,1,only?k+1:i+1)));const lc=$('libcount');if(lc)lc.textContent=only?(fav.length?`Favourites \u2022 ${fav.length} song${fav.length===1?'':'s'}`:'Favourites \u2022 no songs yet'):S.length+' songs';if(only&&!fav.length)$('all').innerHTML='<div style="padding:14px 8px;font-size:11px;color:#888">No favourites yet \u2014 tap \u2665 on a song in the Player to add it here.</div>'}
 const ART=S.map((s,i)=>'pqch'[i%4]),BIG={p:['220px','0 -33px'],q:['220px','-30px -70px'],c:['cover','50% 20%'],h:['cover','50% 80%']},SM={p:['60px','-6px -8px'],q:['60px','-20px -30px'],c:['100px','-32px -17px'],h:['100px','-1px -41px']};let shown=n;
