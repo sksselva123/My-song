@@ -19,7 +19,7 @@ $('cv').src=I[S[n].th];document.querySelector('[data-p]').textContent=(n===5&&on
 $('seek').max=s.len;$('seek').value=pos;$('seek').style.setProperty('--p',pos/s.len*100+'%');$('cur').textContent=f(pos);$('dur').textContent=f(s.len);
 bg($('art'),k,...BIG[k]);$('pp').style.background='#d9a441';$('pp').style.color='#111';$('pp').textContent=on?'❚❚':'▶';
 $('love').textContent=fav.includes(n)?'♥':'♡';$('sh').style.color=shuf?'#d9a441':'#999'}
-function run(v){on=v;if(S[n].url){if(!au.src||!au.src.endsWith(S[n].url)){au.src=S[n].url}v?au.play().catch(()=>{on=false;paint()}):au.pause()}lists();paint()}
+function run(v){on=v;if(S[n].url){if(!au.src||!decodeURIComponent(au.src).endsWith(S[n].url)){au.src=S[n].url}v?au.play().catch(()=>{on=false;paint()}):au.pause()}lists();paint()}
 function load(i){au.pause();n=i;pos=0;if(S[i].url)au.src=S[i].url;else au.removeAttribute('src')}
 function play(i){if(i!==n)load(i);run(true);go('player')}
 function step(d){let i=(n+d+S.length)%S.length;if(shuf&&d>0)i=(n+1+Math.floor(Math.random()*(S.length-1)))%S.length;const w=on;load(i);run(w)}
